@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }.card {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #e11d48;
+}
+
+.buttons {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  position: relative;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+#yes {
+  background: #22c55e;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #ef4444;
+  color: white;
+  position: relative;
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>  <script>
+    const noBtn = document.getElementById('no');
+
+    function moveButton() {
+      const padding = 100;
+      const x = Math.random() * (window.innerWidth - padding);
+      const y = Math.random() * (window.innerHeight - padding);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    // Prevent hover AND click
+    noBtn.addEventListener('mouseenter', moveButton);
+    noBtn.addEventListener('mousedown', moveButton);
+    noBtn.addEventListener('touchstart', moveButton);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="text-align:center;">
+          <h1 style="color:#22c55e; font-size:3rem;">Yayyy!!! 💘</h1>
+          <p style="font-size:1.5rem;">You made the right choice 😌</p>
+        </div>
+      `;
+    }
+  </script></body>
+</html>
